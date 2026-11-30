@@ -6,7 +6,6 @@ package mision01;
  * @version 1.0.1
  */
 public class Personaje {
-    // TODO: Declara los atributos según el README.
     String nombre;
     int nivel;
     int vida;
@@ -83,8 +82,4 @@ public class Personaje {
 
         return true;
     }
-
-    // TODO: Implementa el constructor si corresponde.
-    // TODO: Implementa los métodos de la misión.
-    // TODO: Sobrescribe toString(), equals() y hashCode().
 }

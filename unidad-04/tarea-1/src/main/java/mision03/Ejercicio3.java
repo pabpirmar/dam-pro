@@ -2,8 +2,8 @@ package mision03;
 
 /**
  * Programa de prueba de la misión 3.
- * @author Alumno
- * @version 1.0
+ * @author pabpirmar
+ * @version 1.0.1
  */
 public class Ejercicio3 {
     /**
@@ -11,9 +11,40 @@ public class Ejercicio3 {
      * @param args argumentos de la línea de comandos
      */
     public static void main(String[] args) {
-        System.out.println("Misión 03: proyecto preparado");
-        // TODO: Crea los objetos con nombres descriptivos.
-        // TODO: Ejecuta las pruebas indicadas en el README.
-        // Elimina el mensaje inicial cuando hayas completado las pruebas.
+        Jugador jugador = new Jugador("Shadow");
+        jugador.mostrarVida();
+
+        jugador.recibirDanio(30);
+        jugador.mostrarVida();
+
+        jugador.recibirDanio(20);
+        jugador.mostrarVida();
+
+        jugador.curar(25);
+        jugador.mostrarVida();
+
+        try {
+            Jugador jugadorNulo = new Jugador(null);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Excepción esperada: " + e.getMessage());
+        }
+
+        try {
+            Jugador jugadorVacio = new Jugador("   ");
+        } catch (IllegalArgumentException e) {
+            System.out.println("Excepción esperada: " + e.getMessage());
+        }
+
+        System.out.println(jugador);
+
+        Jugador clon = new Jugador("Shadow");
+        Jugador otro = new Jugador("Ghost");
+
+        System.out.println("Misma referencia: " + (jugador == clon));
+        System.out.println("Misma identidad: " + jugador.equals(clon));
+        System.out.println("Identidad diferente: " + jugador.equals(otro));
+        System.out.println("Comparación con null: " + jugador.equals(null));
+        System.out.println("Comparación con otro tipo: " + jugador.equals("Shadow"));
+        System.out.println("Mismo hash: " + (jugador.hashCode() == clon.hashCode()));
     }
 }

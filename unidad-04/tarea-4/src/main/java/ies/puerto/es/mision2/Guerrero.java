@@ -1,63 +1,119 @@
 package ies.puerto.es.mision2;
 
-// TODO: Documenta esta clase con JavaDoc.
+import java.util.Objects;
+import java.util.UUID;
+
+/**
+ * Representa un guerrero con un arma.
+ * @author pabpirmar
+ * @version 1.0.0
+ */
 public class Guerrero {
+
     private final String identificador;
     private String nombre;
     private final Arma arma;
 
-    // TODO: Implementar y documentar.
+    /**
+     * Crea un guerrero por defecto.
+     */
     public Guerrero() {
-        throw new UnsupportedOperationException("TODO");
+        this(UUID.randomUUID().toString());
     }
 
-    // TODO: Implementar y documentar.
-    public Guerrero(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+    /**
+     * Crea un guerrero con un identificador.
+     * @param sIdentificador String identificador del guerrero
+     */
+    public Guerrero(String sIdentificador) {
+        this(sIdentificador, "Guerrero", new Arma());
     }
 
-    // TODO: Implementar y documentar.
-    public Guerrero(String identificador, String nombre, Arma arma) {
-        throw new UnsupportedOperationException("TODO");
+    /**
+     * Crea un guerrero con todos sus datos.
+     * @param sIdentificador String identificador del guerrero
+     * @param sNombre String nombre del guerrero
+     * @param arma Arma arma del guerrero
+     * @throws IllegalArgumentException si el identificador o el nombre no son válidos
+     * @throws NullPointerException si el arma es nula
+     */
+    public Guerrero(String sIdentificador, String sNombre, Arma arma) {
+        if (sIdentificador == null || sIdentificador.isBlank()) {
+            throw new IllegalArgumentException("Identificador no válido");
+        }
+        if (sNombre == null || sNombre.isBlank()) {
+            throw new IllegalArgumentException("Nombre no válido");
+        }
+
+        this.identificador = sIdentificador;
+        this.nombre = sNombre;
+        this.arma = Objects.requireNonNull(arma);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Devuelve el identificador.
+     * @return String identificador del guerrero
+     */
     public String getIdentificador() {
-        throw new UnsupportedOperationException("TODO");
+        return identificador;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Devuelve el nombre.
+     * @return String nombre del guerrero
+     */
     public String getNombre() {
-        throw new UnsupportedOperationException("TODO");
+        return nombre;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Devuelve el arma.
+     * @return Arma arma del guerrero
+     */
     public Arma getArma() {
-        throw new UnsupportedOperationException("TODO");
+        return arma;
     }
 
-    // TODO: Implementar y documentar.
-    public void setNombre(String nombre) {
-        throw new UnsupportedOperationException("TODO");
+    /**
+     * Cambia el nombre del guerrero.
+     * @param sNombre String nuevo nombre
+     * @throws IllegalArgumentException si el nombre no es válido
+     */
+    public void setNombre(String sNombre) {
+        if (sNombre == null || sNombre.isBlank()) {
+            throw new IllegalArgumentException("Nombre no válido");
+        }
+
+        this.nombre = sNombre;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Ataca usando su arma.
+     * @return int daño realizado
+     */
     public int atacar() {
-        throw new UnsupportedOperationException("TODO");
+        return arma.atacar();
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public boolean equals(Object otro) {
-        throw new UnsupportedOperationException("TODO");
+        if (this == otro) {
+            return true;
+        }
+        if (otro == null || getClass() != otro.getClass()) {
+            return false;
+        }
+        Guerrero guerrero = (Guerrero) otro;
+        return Objects.equals(identificador, guerrero.identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO");
+        return Objects.hash(identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return "Guerrero{" + "identificador='" + identificador + '\'' + ", nombre='" + nombre + '\'' + ", arma=" + arma + '}';
     }
 }

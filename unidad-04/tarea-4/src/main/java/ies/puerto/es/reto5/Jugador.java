@@ -1,60 +1,134 @@
+
 package ies.puerto.es.reto5;
 
-// TODO: Documenta esta clase con JavaDoc.
+import java.util.Objects;
+import java.util.UUID;
+
+/**
+ * Representa a un jugador que puede comprar productos utilizando su monedero.
+ *
+ * @author pabpirmar
+ * @version 1.0.0
+ */
 public class Jugador {
 
-    // TODO: Implementar y documentar.
+    private final String identificador;
+    private String nombre;
+    private final Monedero monedero;
+
+    /**
+     * Crea un jugador con identificador aleatorio.
+     */
     public Jugador() {
-        throw new UnsupportedOperationException("TODO");
+        this(UUID.randomUUID().toString());
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Crea un jugador con identificador.
+     *
+     * @param identificador String identificador del jugador
+     */
     public Jugador(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        this(identificador, "Jugador", new Monedero());
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Crea un jugador con todos sus datos.
+     *
+     * @param identificador String identificador del jugador
+     * @param nombre String nombre del jugador
+     * @param monedero Monedero monedero del jugador
+     */
     public Jugador(String identificador, String nombre, Monedero monedero) {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = identificador;
+        this.nombre = nombre;
+        this.monedero = monedero;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Obtiene el identificador del jugador.
+     *
+     * @return String identificador del jugador
+     */
     public String getIdentificador() {
-        throw new UnsupportedOperationException("TODO");
+        return identificador;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Obtiene el nombre del jugador.
+     *
+     * @return String nombre del jugador
+     */
     public String getNombre() {
-        throw new UnsupportedOperationException("TODO");
+        return nombre;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Obtiene el monedero del jugador.
+     *
+     * @return Monedero monedero del jugador
+     */
     public Monedero getMonedero() {
-        throw new UnsupportedOperationException("TODO");
+        return monedero;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Modifica el nombre del jugador.
+     *
+     * @param nombre String nuevo nombre del jugador
+     */
     public void setNombre(String nombre) {
-        throw new UnsupportedOperationException("TODO");
+        this.nombre = nombre;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Intenta comprar un producto utilizando el saldo del monedero.
+     *
+     * @param producto Producto producto que se desea comprar
+     * @return boolean true si la compra se ha realizado correctamente
+     */
     public boolean comprar(Producto producto) {
-        throw new UnsupportedOperationException("TODO");
+        if (producto == null || monedero == null) {
+            return false;
+        }
+
+        return monedero.gastar(producto.getPrecio());
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Compara dos jugadores por su identificador.
+     *
+     * @param otro Object objeto con el que comparar
+     * @return boolean true si tienen el mismo identificador
+     */
     public boolean equals(Object otro) {
-        throw new UnsupportedOperationException("TODO");
+        if (this == otro) {
+            return true;
+        }
+
+        if (!(otro instanceof Jugador)) {
+            return false;
+        }
+
+        Jugador jugador = (Jugador) otro;
+        return Objects.equals(identificador, jugador.identificador);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Calcula el código hash del jugador.
+     *
+     * @return int código hash del identificador
+     */
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO");
+        return Objects.hash(identificador);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Devuelve la información del jugador.
+     *
+     * @return String representación textual del jugador
+     */
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return "Jugador{identificador='" + identificador + "', nombre='" + nombre + "', monedero=" + monedero + "}";
     }
 }

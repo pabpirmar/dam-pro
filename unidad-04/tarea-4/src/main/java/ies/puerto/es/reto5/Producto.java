@@ -1,55 +1,120 @@
+
 package ies.puerto.es.reto5;
 
-// TODO: Documenta esta clase con JavaDoc.
+import java.util.Objects;
+import java.util.UUID;
+
+/**
+ * Representa un producto que puede comprar un jugador.
+ *
+ * @author pabpirmar
+ * @version 1.0.0
+ */
 public class Producto {
 
-    // TODO: Implementar y documentar.
+    private final String identificador;
+    private String nombre;
+    private final int precio;
+
+    /**
+     * Crea un producto con identificador aleatorio.
+     */
     public Producto() {
-        throw new UnsupportedOperationException("TODO");
+        this(UUID.randomUUID().toString());
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Crea un producto con identificador.
+     *
+     * @param identificador String identificador del producto
+     */
     public Producto(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        this(identificador, "Producto", 0);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Crea un producto con todos sus datos.
+     *
+     * @param identificador String identificador del producto
+     * @param nombre String nombre del producto
+     * @param precio int precio del producto
+     */
     public Producto(String identificador, String nombre, int precio) {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = identificador;
+        this.nombre = nombre;
+        this.precio = Math.max(0, precio);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Obtiene el identificador del producto.
+     *
+     * @return String identificador del producto
+     */
     public String getIdentificador() {
-        throw new UnsupportedOperationException("TODO");
+        return identificador;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Obtiene el nombre del producto.
+     *
+     * @return String nombre del producto
+     */
     public String getNombre() {
-        throw new UnsupportedOperationException("TODO");
+        return nombre;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Obtiene el precio del producto.
+     *
+     * @return int precio del producto
+     */
     public int getPrecio() {
-        throw new UnsupportedOperationException("TODO");
+        return precio;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Modifica el nombre del producto.
+     *
+     * @param nombre String nuevo nombre del producto
+     */
     public void setNombre(String nombre) {
-        throw new UnsupportedOperationException("TODO");
+        this.nombre = nombre;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Compara dos productos por su identificador.
+     *
+     * @param otro Object objeto con el que comparar
+     * @return boolean true si tienen el mismo identificador
+     */
     public boolean equals(Object otro) {
-        throw new UnsupportedOperationException("TODO");
+        if (this == otro) {
+            return true;
+        }
+
+        if (!(otro instanceof Producto)) {
+            return false;
+        }
+
+        Producto producto = (Producto) otro;
+        return Objects.equals(identificador, producto.identificador);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Calcula el código hash del producto.
+     *
+     * @return int código hash del identificador
+     */
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO");
+        return Objects.hash(identificador);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Devuelve la información del producto.
+     *
+     * @return String representación textual del producto
+     */
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return "Producto{identificador='" + identificador + "', nombre='" + nombre + "', precio=" + precio + "}";
     }
 }

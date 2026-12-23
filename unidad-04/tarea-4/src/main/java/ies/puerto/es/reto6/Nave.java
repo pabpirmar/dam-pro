@@ -1,65 +1,155 @@
+
 package ies.puerto.es.reto6;
 
-// TODO: Documenta esta clase con JavaDoc.
+import java.util.Objects;
+import java.util.UUID;
+
+/**
+ * Representa una nave espacial con vida, arma y escudo.
+ *
+ * @author pabpirmar
+ * @version 1.0.0
+ */
 public class Nave {
 
-    // TODO: Implementar y documentar.
+    private final String identificador;
+    private int vida;
+    private final Arma arma;
+    private final Escudo escudo;
+
+    /**
+     * Crea una nave con identificador aleatorio.
+     */
     public Nave() {
-        throw new UnsupportedOperationException("TODO");
+        this(UUID.randomUUID().toString());
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Crea una nave con identificador.
+     *
+     * @param identificador String identificador de la nave
+     */
     public Nave(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        this(identificador, 100, new Arma(), new Escudo());
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Crea una nave con todos sus datos.
+     *
+     * @param identificador String identificador de la nave
+     * @param vida int vida inicial de la nave
+     * @param arma Arma arma de la nave
+     * @param escudo Escudo escudo de la nave
+     */
     public Nave(String identificador, int vida, Arma arma, Escudo escudo) {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = identificador;
+        this.vida = Math.max(0, vida);
+        this.arma = arma;
+        this.escudo = escudo;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Obtiene el identificador de la nave.
+     *
+     * @return String identificador de la nave
+     */
     public String getIdentificador() {
-        throw new UnsupportedOperationException("TODO");
+        return identificador;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Obtiene la vida actual de la nave.
+     *
+     * @return int vida disponible
+     */
     public int getVida() {
-        throw new UnsupportedOperationException("TODO");
+        return vida;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Obtiene el arma de la nave.
+     *
+     * @return Arma arma de la nave
+     */
     public Arma getArma() {
-        throw new UnsupportedOperationException("TODO");
+        return arma;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Obtiene el escudo de la nave.
+     *
+     * @return Escudo escudo de la nave
+     */
     public Escudo getEscudo() {
-        throw new UnsupportedOperationException("TODO");
+        return escudo;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Realiza un disparo utilizando el arma.
+     *
+     * @return int daño causado por el disparo
+     */
     public int disparar() {
-        throw new UnsupportedOperationException("TODO");
+        if (arma == null) {
+            return 0;
+        }
+
+        return arma.disparar();
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Recibe un impacto y descuenta de la vida el daño no absorbido.
+     *
+     * @param impacto int fuerza del impacto recibido
+     */
     public void recibirImpacto(int impacto) {
-        throw new UnsupportedOperationException("TODO");
+        if (impacto <= 0 || vida <= 0) {
+            return;
+        }
+
+        int iDanio = impacto;
+
+        if (escudo != null) {
+            iDanio = escudo.absorber(impacto);
+        }
+
+        vida = Math.max(0, vida - iDanio);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Compara dos naves por su identificador.
+     *
+     * @param otro Object objeto con el que comparar
+     * @return boolean true si tienen el mismo identificador
+     */
     public boolean equals(Object otro) {
-        throw new UnsupportedOperationException("TODO");
+        if (this == otro) {
+            return true;
+        }
+
+        if (!(otro instanceof Nave)) {
+            return false;
+        }
+
+        Nave nave = (Nave) otro;
+        return Objects.equals(identificador, nave.identificador);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Calcula el código hash de la nave.
+     *
+     * @return int código hash del identificador
+     */
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO");
+        return Objects.hash(identificador);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Devuelve la información de la nave.
+     *
+     * @return String representación textual de la nave
+     */
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return "Nave{identificador='" + identificador + "', vida=" + vida + ", arma=" + arma + ", escudo=" + escudo + "}";
     }
 }

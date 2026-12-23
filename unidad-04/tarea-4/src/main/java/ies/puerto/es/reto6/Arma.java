@@ -1,55 +1,125 @@
+
 package ies.puerto.es.reto6;
 
-// TODO: Documenta esta clase con JavaDoc.
+import java.util.Objects;
+import java.util.UUID;
+
+/**
+ * Representa un arma que puede realizar disparos.
+ *
+ * @author pabpirmar
+ * @version 1.0.0
+ */
 public class Arma {
 
-    // TODO: Implementar y documentar.
+    private final String identificador;
+    private final int danio;
+    private int municion;
+
+    /**
+     * Crea un arma con identificador aleatorio.
+     */
     public Arma() {
-        throw new UnsupportedOperationException("TODO");
+        this(UUID.randomUUID().toString());
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Crea un arma con identificador.
+     *
+     * @param identificador String identificador del arma
+     */
     public Arma(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        this(identificador, 10, 5);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Crea un arma con todos sus datos.
+     *
+     * @param identificador String identificador del arma
+     * @param danio int daño que causa el arma
+     * @param municion int munición inicial del arma
+     */
     public Arma(String identificador, int danio, int municion) {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = identificador;
+        this.danio = Math.max(0, danio);
+        this.municion = Math.max(0, municion);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Obtiene el identificador del arma.
+     *
+     * @return String identificador del arma
+     */
     public String getIdentificador() {
-        throw new UnsupportedOperationException("TODO");
+        return identificador;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Obtiene el daño del arma.
+     *
+     * @return int daño del arma
+     */
     public int getDanio() {
-        throw new UnsupportedOperationException("TODO");
+        return danio;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Obtiene la munición disponible.
+     *
+     * @return int cantidad de munición
+     */
     public int getMunicion() {
-        throw new UnsupportedOperationException("TODO");
+        return municion;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Realiza un disparo si queda munición.
+     *
+     * @return int daño causado o cero si no hay munición
+     */
     public int disparar() {
-        throw new UnsupportedOperationException("TODO");
+        if (municion <= 0) {
+            return 0;
+        }
+
+        municion--;
+        return danio;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Compara dos armas por su identificador.
+     *
+     * @param otro Object objeto con el que comparar
+     * @return boolean true si tienen el mismo identificador
+     */
     public boolean equals(Object otro) {
-        throw new UnsupportedOperationException("TODO");
+        if (this == otro) {
+            return true;
+        }
+
+        if (!(otro instanceof Arma)) {
+            return false;
+        }
+
+        Arma arma = (Arma) otro;
+        return Objects.equals(identificador, arma.identificador);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Calcula el código hash del arma.
+     *
+     * @return int código hash del identificador
+     */
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO");
+        return Objects.hash(identificador);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Devuelve la información del arma.
+     *
+     * @return String representación textual del arma
+     */
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return "Arma{identificador='" + identificador + "', danio=" + danio + ", municion=" + municion + "}";
     }
 }

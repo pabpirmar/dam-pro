@@ -1,50 +1,117 @@
+
 package ies.puerto.es.reto6;
 
-// TODO: Documenta esta clase con JavaDoc.
+import java.util.Objects;
+import java.util.UUID;
+
+/**
+ * Representa un escudo que absorbe impactos.
+ *
+ * @author pabpirmar
+ * @version 1.0.0
+ */
 public class Escudo {
 
-    // TODO: Implementar y documentar.
+    private final String identificador;
+    private int resistencia;
+
+    /**
+     * Crea un escudo con identificador aleatorio.
+     */
     public Escudo() {
-        throw new UnsupportedOperationException("TODO");
+        this(UUID.randomUUID().toString());
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Crea un escudo con identificador.
+     *
+     * @param identificador String identificador del escudo
+     */
     public Escudo(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        this(identificador, 50);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Crea un escudo con identificador y resistencia.
+     *
+     * @param identificador String identificador del escudo
+     * @param resistencia int resistencia inicial del escudo
+     */
     public Escudo(String identificador, int resistencia) {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = identificador;
+        this.resistencia = Math.max(0, resistencia);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Obtiene el identificador del escudo.
+     *
+     * @return String identificador del escudo
+     */
     public String getIdentificador() {
-        throw new UnsupportedOperationException("TODO");
+        return identificador;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Obtiene la resistencia disponible.
+     *
+     * @return int resistencia actual
+     */
     public int getResistencia() {
-        throw new UnsupportedOperationException("TODO");
+        return resistencia;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Absorbe un impacto utilizando la resistencia disponible.
+     *
+     * @param impacto int fuerza del impacto recibido
+     * @return int daño que no ha podido absorber el escudo
+     */
     public int absorber(int impacto) {
-        throw new UnsupportedOperationException("TODO");
+        if (impacto <= 0) {
+            return 0;
+        }
+
+        int iAbsorbido = Math.min(resistencia, impacto);
+        resistencia -= iAbsorbido;
+
+        return impacto - iAbsorbido;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Compara dos escudos por su identificador.
+     *
+     * @param otro Object objeto con el que comparar
+     * @return boolean true si tienen el mismo identificador
+     */
     public boolean equals(Object otro) {
-        throw new UnsupportedOperationException("TODO");
+        if (this == otro) {
+            return true;
+        }
+
+        if (!(otro instanceof Escudo)) {
+            return false;
+        }
+
+        Escudo escudo = (Escudo) otro;
+        return Objects.equals(identificador, escudo.identificador);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Calcula el código hash del escudo.
+     *
+     * @return int código hash del identificador
+     */
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO");
+        return Objects.hash(identificador);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Devuelve la información del escudo.
+     *
+     * @return String representación textual del escudo
+     */
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return "Escudo{identificador='" + identificador
+                + "', resistencia=" + resistencia + "}";
     }
 }

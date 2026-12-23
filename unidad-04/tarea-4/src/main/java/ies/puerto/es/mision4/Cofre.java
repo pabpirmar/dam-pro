@@ -1,63 +1,124 @@
+
 package ies.puerto.es.mision4;
 
-// TODO: Documenta esta clase con JavaDoc.
+import java.util.Objects;
+import java.util.UUID;
+
+/**
+ * Representa un cofre que contiene un tesoro protegido por una cerradura.
+ *
+ * @author pabpirmar
+ * @version 1.0.0
+ */
 public class Cofre {
+
     private final String identificador;
     private final Cerradura cerradura;
     private int tesoro;
 
-    // TODO: Implementar y documentar.
+    /**
+     * Crea un cofre por defecto.
+     */
     public Cofre() {
-        throw new UnsupportedOperationException("TODO");
+        this(UUID.randomUUID().toString());
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Crea un cofre con un identificador.
+     *
+     * @param identificador String identificador del cofre
+     */
     public Cofre(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        this(identificador, new Cerradura(), 100);
     }
 
-    // TODO: Implementar y documentar.
-    public Cofre(String identificador, Cerradura cerradura, int tesoro) {
-        throw new UnsupportedOperationException("TODO");
+    /**
+     * Crea un cofre con todos sus datos.
+     *
+     * @param identificador String identificador del cofre
+     * @param cerradura Cerradura cerradura del cofre
+     * @param iTesoro int cantidad de tesoro
+     */
+    public Cofre(String identificador, Cerradura cerradura, int iTesoro) {
+        this.identificador = identificador;
+        this.cerradura = cerradura;
+        this.tesoro = iTesoro;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Devuelve el identificador.
+     *
+     * @return String identificador del cofre
+     */
     public String getIdentificador() {
-        throw new UnsupportedOperationException("TODO");
+        return identificador;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Devuelve la cerradura.
+     *
+     * @return Cerradura cerradura del cofre
+     */
     public Cerradura getCerradura() {
-        throw new UnsupportedOperationException("TODO");
+        return cerradura;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Devuelve la cantidad de tesoro.
+     *
+     * @return int cantidad de tesoro
+     */
     public int getTesoro() {
-        throw new UnsupportedOperationException("TODO");
+        return tesoro;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Intenta abrir el cofre utilizando el código.
+     *
+     * @param intento String código introducido
+     * @return boolean true si se abre correctamente
+     */
     public boolean abrir(String intento) {
-        throw new UnsupportedOperationException("TODO");
+        return cerradura.intentarAbrir(intento);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Recoge el tesoro si el cofre está abierto.
+     *
+     * @return int cantidad de tesoro recogida
+     */
     public int recoger() {
-        throw new UnsupportedOperationException("TODO");
+        if (!cerradura.getAbierta()) {
+            return 0;
+        }
+
+        int iCantidad = tesoro;
+        tesoro = 0;
+        cerradura.cerrar();
+
+        return iCantidad;
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public boolean equals(Object otro) {
-        throw new UnsupportedOperationException("TODO");
+        if (this == otro) {
+            return true;
+        }
+        if (otro == null || getClass() != otro.getClass()) {
+            return false;
+        }
+        Cofre cofre = (Cofre) otro;
+        return Objects.equals(identificador, cofre.identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO");
+        return Objects.hash(identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return "Cofre{" +
+                "identificador='" + identificador + '\'' + ", cerradura=" + cerradura + ", tesoro=" + tesoro + '}';
     }
 }

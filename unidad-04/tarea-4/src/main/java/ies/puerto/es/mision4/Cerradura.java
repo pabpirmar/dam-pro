@@ -1,63 +1,122 @@
+
 package ies.puerto.es.mision4;
 
-// TODO: Documenta esta clase con JavaDoc.
+import java.util.Objects;
+import java.util.UUID;
+
+/**
+ * Representa una cerradura que se abre mediante un código.
+ *
+ * @author pabpirmar
+ * @version 1.0.0
+ */
 public class Cerradura {
+
     private final String identificador;
     private final String codigo;
     private boolean abierta;
 
-    // TODO: Implementar y documentar.
+    /**
+     * Crea una cerradura por defecto.
+     */
     public Cerradura() {
-        throw new UnsupportedOperationException("TODO");
+        this(UUID.randomUUID().toString());
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Crea una cerradura con un identificador.
+     *
+     * @param identificador String identificador de la cerradura
+     */
     public Cerradura(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        this(identificador, "1234", false);
     }
 
-    // TODO: Implementar y documentar.
-    public Cerradura(String identificador, String codigo, boolean abierta) {
-        throw new UnsupportedOperationException("TODO");
+    /**
+     * Crea una cerradura con todos sus datos.
+     *
+     * @param identificador String identificador de la cerradura
+     * @param codigo String código de apertura
+     * @param bAbierta boolean estado inicial de la cerradura
+     */
+    public Cerradura(String identificador, String codigo, boolean bAbierta) {
+        this.identificador = identificador;
+        this.codigo = codigo;
+        this.abierta = bAbierta;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Devuelve el identificador.
+     *
+     * @return String identificador de la cerradura
+     */
     public String getIdentificador() {
-        throw new UnsupportedOperationException("TODO");
+        return identificador;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Devuelve el código.
+     *
+     * @return String código de apertura
+     */
     public String getCodigo() {
-        throw new UnsupportedOperationException("TODO");
+        return codigo;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Indica si la cerradura está abierta.
+     *
+     * @return boolean true si está abierta
+     */
     public boolean getAbierta() {
-        throw new UnsupportedOperationException("TODO");
+        return abierta;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Intenta abrir la cerradura mediante un código.
+     *
+     * @param intento String código introducido
+     * @return boolean true si se abre correctamente
+     */
     public boolean intentarAbrir(String intento) {
-        throw new UnsupportedOperationException("TODO");
+        if (Objects.equals(codigo, intento)) {
+            abierta = true;
+            return true;
+        }
+
+        return false;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Cierra la cerradura.
+     */
     public void cerrar() {
-        throw new UnsupportedOperationException("TODO");
+        abierta = false;
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public boolean equals(Object otro) {
-        throw new UnsupportedOperationException("TODO");
+        if (this == otro) {
+            return true;
+        }
+        if (otro == null || getClass() != otro.getClass()) {
+            return false;
+        }
+        Cerradura cerradura = (Cerradura) otro;
+        return Objects.equals(identificador, cerradura.identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO");
+        return Objects.hash(identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return "Cerradura{" +
+                "identificador='" + identificador + '\'' +
+                ", codigo='" + codigo + '\'' +
+                ", abierta=" + abierta +
+                '}';
     }
 }

@@ -1,75 +1,206 @@
+
 package ies.puerto.es.desafio8;
 
-// TODO: Documenta esta clase con JavaDoc.
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+import java.util.UUID;
+
+/**
+ * Representa un equipo formado por varios jugadores.
+ *
+ * @author pabpirmar
+ * @version 1.0.0
+ */
 public class Equipo {
 
-    // TODO: Implementar y documentar.
+    private final String identificador;
+    private final List<Jugador> elementos;
+
+    /**
+     * Crea un equipo con identificador aleatorio.
+     */
     public Equipo() {
-        throw new UnsupportedOperationException("TODO");
+        this(UUID.randomUUID().toString());
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Crea un equipo con identificador.
+     *
+     * @param identificador String identificador del equipo
+     */
     public Equipo(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        this(identificador, new Jugador[0]);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Crea un equipo con identificador y jugadores iniciales.
+     *
+     * @param identificador String identificador del equipo
+     * @param elementos Jugador[] jugadores iniciales del equipo
+     */
     public Equipo(String identificador, Jugador[] elementos) {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = identificador;
+        this.elementos = new ArrayList<>();
+
+        if (elementos != null) {
+            for (Jugador jugador : elementos) {
+                if (jugador != null) {
+                    agregar(jugador);
+                }
+            }
+        }
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Obtiene el identificador del equipo.
+     *
+     * @return String identificador del equipo
+     */
     public String getIdentificador() {
-        throw new UnsupportedOperationException("TODO");
+        return identificador;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Obtiene los jugadores del equipo.
+     *
+     * @return Jugador[] copia de los jugadores del equipo
+     */
     public Jugador[] getElementos() {
-        throw new UnsupportedOperationException("TODO");
+        return elementos.toArray(new Jugador[0]);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Agrega un jugador si no existe otro con el mismo identificador.
+     *
+     * @param objeto Jugador que se desea agregar
+     * @return boolean true si se ha agregado correctamente
+     */
     public boolean agregar(Jugador objeto) {
-        throw new UnsupportedOperationException("TODO");
+        if (objeto == null || buscar(objeto.getIdentificador()) != null) {
+            return false;
+        }
+
+        elementos.add(objeto);
+        return true;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Busca un jugador por su identificador.
+     *
+     * @param identificador String identificador del jugador
+     * @return Jugador jugador encontrado o null si no existe
+     */
     public Jugador buscar(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null) {
+            return null;
+        }
+
+        for (Jugador jugador : elementos) {
+            if (identificador.equals(jugador.getIdentificador())) {
+                return jugador;
+            }
+        }
+
+        return null;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Elimina un jugador por su identificador.
+     *
+     * @param identificador String identificador del jugador
+     * @return boolean true si se ha eliminado correctamente
+     */
     public boolean eliminar(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        Jugador jugador = buscar(identificador);
+
+        if (jugador == null) {
+            return false;
+        }
+
+        elementos.remove(jugador);
+        return true;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Cuenta los jugadores del equipo.
+     *
+     * @return int cantidad de jugadores
+     */
     public int contar() {
-        throw new UnsupportedOperationException("TODO");
+        return elementos.size();
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Calcula la suma de puntos de todos los jugadores.
+     *
+     * @return long puntuación total del equipo
+     */
     public long totalPuntos() {
-        throw new UnsupportedOperationException("TODO");
+        long lTotal = 0;
+
+        for (Jugador jugador : elementos) {
+            lTotal += jugador.getPuntos();
+        }
+
+        return lTotal;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Obtiene el jugador con mayor puntuación.
+     *
+     * @return Jugador jugador con más puntos o null si el equipo está vacío
+     */
     public Jugador mejorJugador() {
-        throw new UnsupportedOperationException("TODO");
+        if (elementos.isEmpty()) {
+            return null;
+        }
+
+        Jugador mejor = elementos.get(0);
+
+        for (Jugador jugador : elementos) {
+            if (jugador.getPuntos() > mejor.getPuntos()) {
+                mejor = jugador;
+            }
+        }
+
+        return mejor;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Compara dos equipos por su identificador.
+     *
+     * @param otro Object objeto con el que comparar
+     * @return boolean true si tienen el mismo identificador
+     */
     public boolean equals(Object otro) {
-        throw new UnsupportedOperationException("TODO");
+        if (this == otro) {
+            return true;
+        }
+
+        if (!(otro instanceof Equipo)) {
+            return false;
+        }
+
+        Equipo equipo = (Equipo) otro;
+        return Objects.equals(identificador, equipo.identificador);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Calcula el código hash del equipo.
+     *
+     * @return int código hash del identificador
+     */
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO");
+        return Objects.hash(identificador);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Devuelve la información del equipo.
+     *
+     * @return String representación textual del equipo
+     */
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return "Equipo{identificador='" + identificador + "', elementos=" + elementos + "}";
     }
 }

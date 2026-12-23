@@ -1,50 +1,110 @@
+
 package ies.puerto.es.desafio8;
 
-// TODO: Documenta esta clase con JavaDoc.
+import java.util.Objects;
+import java.util.UUID;
+
+/**
+ * Representa a un jugador con un identificador y una puntuación.
+ *
+ * @author pabpirmar
+ * @version 1.0.0
+ */
 public class Jugador {
 
-    // TODO: Implementar y documentar.
+    private final String identificador;
+    private int puntos;
+
+    /**
+     * Crea un jugador con identificador aleatorio.
+     */
     public Jugador() {
-        throw new UnsupportedOperationException("TODO");
+        this(UUID.randomUUID().toString());
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Crea un jugador con identificador y cero puntos.
+     *
+     * @param identificador String identificador del jugador
+     */
     public Jugador(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        this(identificador, 0);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Crea un jugador con identificador y puntuación inicial.
+     *
+     * @param identificador String identificador del jugador
+     * @param puntos int puntuación inicial
+     */
     public Jugador(String identificador, int puntos) {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = identificador;
+        this.puntos = Math.max(0, puntos);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Obtiene el identificador del jugador.
+     *
+     * @return String identificador del jugador
+     */
     public String getIdentificador() {
-        throw new UnsupportedOperationException("TODO");
+        return identificador;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Obtiene los puntos del jugador.
+     *
+     * @return int puntuación del jugador
+     */
     public int getPuntos() {
-        throw new UnsupportedOperationException("TODO");
+        return puntos;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Suma puntos a la puntuación del jugador.
+     *
+     * @param cantidad int cantidad de puntos que se desea sumar
+     */
     public void sumar(int cantidad) {
-        throw new UnsupportedOperationException("TODO");
+        if (cantidad > 0) {
+            puntos += cantidad;
+        }
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Compara dos jugadores por su identificador.
+     *
+     * @param otro Object objeto con el que comparar
+     * @return boolean true si tienen el mismo identificador
+     */
     public boolean equals(Object otro) {
-        throw new UnsupportedOperationException("TODO");
+        if (this == otro) {
+            return true;
+        }
+
+        if (!(otro instanceof Jugador)) {
+            return false;
+        }
+
+        Jugador jugador = (Jugador) otro;
+        return Objects.equals(identificador, jugador.identificador);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Calcula el código hash del jugador.
+     *
+     * @return int código hash del identificador
+     */
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO");
+        return Objects.hash(identificador);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Devuelve la información del jugador.
+     *
+     * @return String representación textual del jugador
+     */
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return "Jugador{identificador='" + identificador + "', puntos=" + puntos + "}";
     }
 }

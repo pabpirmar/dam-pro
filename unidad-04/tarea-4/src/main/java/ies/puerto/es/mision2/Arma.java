@@ -1,3 +1,4 @@
+
 package ies.puerto.es.mision2;
 
 import java.util.Objects;
@@ -5,6 +6,7 @@ import java.util.UUID;
 
 /**
  * Representa un arma con daño y durabilidad.
+ *
  * @author pabpirmar
  * @version 1.0.0
  */
@@ -23,34 +25,29 @@ public class Arma {
 
     /**
      * Crea un arma con un identificador.
-     * @param sIdentificador String identificador del arma
+     *
+     * @param identificador String identificador del arma
      */
-    public Arma(String sIdentificador) {
-        this(sIdentificador, 20, 3);
+    public Arma(String identificador) {
+        this(identificador, 20, 3);
     }
 
     /**
      * Crea un arma con todos sus datos.
-     * @param sIdentificador String identificador del arma
+     *
+     * @param identificador String identificador del arma
      * @param iDanio int daño del arma
      * @param iDurabilidad int durabilidad del arma
-     * @throws IllegalArgumentException si algún valor no es válido
      */
-    public Arma(String sIdentificador, int iDanio, int iDurabilidad) {
-        if (sIdentificador == null || sIdentificador.isBlank()) {
-            throw new IllegalArgumentException("Identificador no válido");
-        }
-        if (iDanio <= 0 || iDurabilidad < 0) {
-            throw new IllegalArgumentException("Valores no válidos");
-        }
-
-        this.identificador = sIdentificador;
+    public Arma(String identificador, int iDanio, int iDurabilidad) {
+        this.identificador = identificador;
         this.danio = iDanio;
         this.durabilidad = iDurabilidad;
     }
 
     /**
      * Devuelve el identificador.
+     *
      * @return String identificador del arma
      */
     public String getIdentificador() {
@@ -59,6 +56,7 @@ public class Arma {
 
     /**
      * Devuelve el daño.
+     *
      * @return int daño del arma
      */
     public int getDanio() {
@@ -67,6 +65,7 @@ public class Arma {
 
     /**
      * Devuelve la durabilidad.
+     *
      * @return int durabilidad del arma
      */
     public int getDurabilidad() {
@@ -74,7 +73,8 @@ public class Arma {
     }
 
     /**
-     * Ataca y gasta uno de durabilidad.
+     * Ataca y reduce la durabilidad del arma.
+     *
      * @return int daño realizado o 0 si está rota
      */
     public int atacar() {
@@ -105,7 +105,6 @@ public class Arma {
 
     @Override
     public String toString() {
-        return "Arma{" +
-                "identificador='" + identificador + '\'' + ", danio=" + danio + ", durabilidad=" + durabilidad + '}';
+        return "Arma{" + "identificador='" + identificador + '\'' + ", danio=" + danio + ", durabilidad=" + durabilidad + '}';
     }
 }

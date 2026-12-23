@@ -1,10 +1,12 @@
+
 package ies.puerto.es.mision2;
 
 import java.util.Objects;
 import java.util.UUID;
 
 /**
- * Representa un guerrero con un arma.
+ * Representa un guerrero que utiliza un arma.
+ *
  * @author pabpirmar
  * @version 1.0.0
  */
@@ -23,35 +25,29 @@ public class Guerrero {
 
     /**
      * Crea un guerrero con un identificador.
-     * @param sIdentificador String identificador del guerrero
+     *
+     * @param identificador String identificador del guerrero
      */
-    public Guerrero(String sIdentificador) {
-        this(sIdentificador, "Guerrero", new Arma());
+    public Guerrero(String identificador) {
+        this(identificador, "Guerrero", new Arma());
     }
 
     /**
      * Crea un guerrero con todos sus datos.
-     * @param sIdentificador String identificador del guerrero
-     * @param sNombre String nombre del guerrero
+     *
+     * @param identificador String identificador del guerrero
+     * @param nombre String nombre del guerrero
      * @param arma Arma arma del guerrero
-     * @throws IllegalArgumentException si el identificador o el nombre no son válidos
-     * @throws NullPointerException si el arma es nula
      */
-    public Guerrero(String sIdentificador, String sNombre, Arma arma) {
-        if (sIdentificador == null || sIdentificador.isBlank()) {
-            throw new IllegalArgumentException("Identificador no válido");
-        }
-        if (sNombre == null || sNombre.isBlank()) {
-            throw new IllegalArgumentException("Nombre no válido");
-        }
-
-        this.identificador = sIdentificador;
-        this.nombre = sNombre;
-        this.arma = Objects.requireNonNull(arma);
+    public Guerrero(String identificador, String nombre, Arma arma) {
+        this.identificador = identificador;
+        this.nombre = nombre;
+        this.arma = arma;
     }
 
     /**
      * Devuelve el identificador.
+     *
      * @return String identificador del guerrero
      */
     public String getIdentificador() {
@@ -60,6 +56,7 @@ public class Guerrero {
 
     /**
      * Devuelve el nombre.
+     *
      * @return String nombre del guerrero
      */
     public String getNombre() {
@@ -68,6 +65,7 @@ public class Guerrero {
 
     /**
      * Devuelve el arma.
+     *
      * @return Arma arma del guerrero
      */
     public Arma getArma() {
@@ -75,21 +73,18 @@ public class Guerrero {
     }
 
     /**
-     * Cambia el nombre del guerrero.
-     * @param sNombre String nuevo nombre
-     * @throws IllegalArgumentException si el nombre no es válido
+     * Modifica el nombre del guerrero.
+     *
+     * @param nombre String nuevo nombre del guerrero
      */
-    public void setNombre(String sNombre) {
-        if (sNombre == null || sNombre.isBlank()) {
-            throw new IllegalArgumentException("Nombre no válido");
-        }
-
-        this.nombre = sNombre;
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
     }
 
     /**
-     * Ataca usando su arma.
-     * @return int daño realizado
+     * Ejecuta un ataque utilizando el arma.
+     *
+     * @return int daño realizado por el guerrero
      */
     public int atacar() {
         return arma.atacar();

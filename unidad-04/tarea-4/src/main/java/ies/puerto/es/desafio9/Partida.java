@@ -1,50 +1,110 @@
+
 package ies.puerto.es.desafio9;
 
-// TODO: Documenta esta clase con JavaDoc.
+import java.util.Objects;
+import java.util.UUID;
+
+/**
+ * Representa una partida con su propio marcador.
+ *
+ * @author pabpirmar
+ * @version 1.0.0
+ */
 public class Partida {
 
-    // TODO: Implementar y documentar.
+    private final String identificador;
+    private final Marcador marcador;
+
+    /**
+     * Crea una partida con identificador aleatorio.
+     */
     public Partida() {
-        throw new UnsupportedOperationException("TODO");
+        this(UUID.randomUUID().toString());
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Crea una partida con identificador y marcador nuevo.
+     *
+     * @param identificador String identificador de la partida
+     */
     public Partida(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        this(identificador, new Marcador());
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Crea una partida con identificador y marcador.
+     *
+     * @param identificador String identificador de la partida
+     * @param marcador Marcador marcador de la partida
+     */
     public Partida(String identificador, Marcador marcador) {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = identificador;
+        this.marcador = marcador;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Obtiene el identificador de la partida.
+     *
+     * @return String identificador de la partida
+     */
     public String getIdentificador() {
-        throw new UnsupportedOperationException("TODO");
+        return identificador;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Obtiene el marcador de la partida.
+     *
+     * @return Marcador marcador de la partida
+     */
     public Marcador getMarcador() {
-        throw new UnsupportedOperationException("TODO");
+        return marcador;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Suma puntos al marcador de la partida.
+     *
+     * @param cantidad int cantidad de puntos que se desea sumar
+     */
     public void sumar(int cantidad) {
-        throw new UnsupportedOperationException("TODO");
+        if (marcador != null) {
+            marcador.sumar(cantidad);
+        }
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Compara dos partidas por su identificador.
+     *
+     * @param otro Object objeto con el que comparar
+     * @return boolean true si tienen el mismo identificador
+     */
     public boolean equals(Object otro) {
-        throw new UnsupportedOperationException("TODO");
+        if (this == otro) {
+            return true;
+        }
+
+        if (!(otro instanceof Partida)) {
+            return false;
+        }
+
+        Partida partida = (Partida) otro;
+        return Objects.equals(identificador, partida.identificador);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Calcula el código hash de la partida.
+     *
+     * @return int código hash del identificador
+     */
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO");
+        return Objects.hash(identificador);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Devuelve la información de la partida.
+     *
+     * @return String representación textual de la partida
+     */
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return "Partida{identificador='" + identificador + "', marcador=" + marcador + "}";
     }
 }

@@ -1,80 +1,218 @@
+
 package ies.puerto.es.desafio9;
 
-// TODO: Documenta esta clase con JavaDoc.
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+import java.util.UUID;
+
+/**
+ * Representa un torneo compuesto por varias partidas.
+ *
+ * @author pabpirmar
+ * @version 1.0.0
+ */
 public class Torneo {
 
-    // TODO: Implementar y documentar.
+    private final String identificador;
+    private final List<Partida> elementos;
+
+    /**
+     * Crea un torneo con identificador aleatorio.
+     */
     public Torneo() {
-        throw new UnsupportedOperationException("TODO");
+        this(UUID.randomUUID().toString());
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Crea un torneo con identificador.
+     *
+     * @param identificador String identificador del torneo
+     */
     public Torneo(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        this(identificador, new Partida[0]);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Crea un torneo con identificador y partidas iniciales.
+     *
+     * @param identificador String identificador del torneo
+     * @param elementos Partida[] partidas iniciales del torneo
+     */
     public Torneo(String identificador, Partida[] elementos) {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = identificador;
+        this.elementos = new ArrayList<>();
+
+        if (elementos != null) {
+            for (Partida partida : elementos) {
+                if (partida != null) {
+                    agregar(partida);
+                }
+            }
+        }
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Obtiene el identificador del torneo.
+     *
+     * @return String identificador del torneo
+     */
     public String getIdentificador() {
-        throw new UnsupportedOperationException("TODO");
+        return identificador;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Obtiene las partidas del torneo.
+     *
+     * @return Partida[] copia de las partidas almacenadas
+     */
     public Partida[] getElementos() {
-        throw new UnsupportedOperationException("TODO");
+        return elementos.toArray(new Partida[0]);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Agrega una partida si no existe otra con el mismo identificador.
+     *
+     * @param objeto Partida partida que se desea agregar
+     * @return boolean true si se ha agregado correctamente
+     */
     public boolean agregar(Partida objeto) {
-        throw new UnsupportedOperationException("TODO");
+        if (objeto == null || buscar(objeto.getIdentificador()) != null) {
+            return false;
+        }
+
+        elementos.add(objeto);
+        return true;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Busca una partida por su identificador.
+     *
+     * @param identificador String identificador de la partida
+     * @return Partida partida encontrada o null si no existe
+     */
     public Partida buscar(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null) {
+            return null;
+        }
+
+        for (Partida partida : elementos) {
+            if (identificador.equals(partida.getIdentificador())) {
+                return partida;
+            }
+        }
+
+        return null;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Elimina una partida por su identificador.
+     *
+     * @param identificador String identificador de la partida
+     * @return boolean true si se ha eliminado correctamente
+     */
     public boolean eliminar(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        Partida partida = buscar(identificador);
+
+        if (partida == null) {
+            return false;
+        }
+
+        elementos.remove(partida);
+        return true;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Cuenta las partidas del torneo.
+     *
+     * @return int cantidad de partidas
+     */
     public int contar() {
-        throw new UnsupportedOperationException("TODO");
+        return elementos.size();
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Calcula la suma de puntos de todas las partidas.
+     *
+     * @return long puntuación total del torneo
+     */
     public long totalPuntos() {
-        throw new UnsupportedOperationException("TODO");
+        long lTotal = 0;
+
+        for (Partida partida : elementos) {
+            if (partida.getMarcador() != null) {
+                lTotal += partida.getMarcador().getPuntos();
+            }
+        }
+
+        return lTotal;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Obtiene la puntuación máxima de las partidas.
+     *
+     * @return int puntuación máxima o cero si no hay partidas
+     */
     public int maximo() {
-        throw new UnsupportedOperationException("TODO");
+        int iMaximo = 0;
+
+        for (Partida partida : elementos) {
+            if (partida.getMarcador() != null
+                    && partida.getMarcador().getPuntos() > iMaximo) {
+                iMaximo = partida.getMarcador().getPuntos();
+            }
+        }
+
+        return iMaximo;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Calcula la media de puntos por partida.
+     *
+     * @return double media de puntos o cero si no hay partidas
+     */
     public double media() {
-        throw new UnsupportedOperationException("TODO");
+        if (elementos.isEmpty()) {
+            return 0.0;
+        }
+
+        return (double) totalPuntos() / elementos.size();
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Compara dos torneos por su identificador.
+     *
+     * @param otro Object objeto con el que comparar
+     * @return boolean true si tienen el mismo identificador
+     */
     public boolean equals(Object otro) {
-        throw new UnsupportedOperationException("TODO");
+        if (this == otro) {
+            return true;
+        }
+
+        if (!(otro instanceof Torneo)) {
+            return false;
+        }
+
+        Torneo torneo = (Torneo) otro;
+        return Objects.equals(identificador, torneo.identificador);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Calcula el código hash del torneo.
+     *
+     * @return int código hash del identificador
+     */
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO");
+        return Objects.hash(identificador);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Devuelve la información del torneo.
+     *
+     * @return String representación textual del torneo
+     */
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return "Torneo{identificador='" + identificador + "', elementos=" + elementos + "}";
     }
 }

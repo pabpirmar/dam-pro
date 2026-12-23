@@ -1,55 +1,120 @@
+
 package ies.puerto.es.desafio9;
 
-// TODO: Documenta esta clase con JavaDoc.
+import java.util.Objects;
+import java.util.UUID;
+
+/**
+ * Representa un marcador que almacena una puntuación.
+ *
+ * @author pabpirmar
+ * @version 1.0.0
+ */
 public class Marcador {
 
-    // TODO: Implementar y documentar.
+    private final String identificador;
+    private int puntos;
+
+    /**
+     * Crea un marcador con identificador aleatorio.
+     */
     public Marcador() {
-        throw new UnsupportedOperationException("TODO");
+        this(UUID.randomUUID().toString());
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Crea un marcador con identificador y cero puntos.
+     *
+     * @param identificador String identificador del marcador
+     */
     public Marcador(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        this(identificador, 0);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Crea un marcador con identificador y puntuación inicial.
+     *
+     * @param identificador String identificador del marcador
+     * @param puntos int puntuación inicial
+     */
     public Marcador(String identificador, int puntos) {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = identificador;
+        this.puntos = Math.max(0, puntos);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Obtiene el identificador del marcador.
+     *
+     * @return String identificador del marcador
+     */
     public String getIdentificador() {
-        throw new UnsupportedOperationException("TODO");
+        return identificador;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Obtiene la puntuación actual.
+     *
+     * @return int puntos almacenados
+     */
     public int getPuntos() {
-        throw new UnsupportedOperationException("TODO");
+        return puntos;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Suma puntos al marcador.
+     *
+     * @param cantidad int cantidad de puntos que se desea sumar
+     */
     public void sumar(int cantidad) {
-        throw new UnsupportedOperationException("TODO");
+        if (cantidad > 0) {
+            puntos += cantidad;
+        }
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Convierte una puntuación en texto.
+     *
+     * @param puntos int puntuación que se desea formatear
+     * @return String puntuación seguida de la palabra puntos
+     */
     public static String formatear(int puntos) {
-        throw new UnsupportedOperationException("TODO");
+        return puntos + (puntos == 1 ? " punto" : " puntos");
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Compara dos marcadores por su identificador.
+     *
+     * @param otro Object objeto con el que comparar
+     * @return boolean true si tienen el mismo identificador
+     */
     public boolean equals(Object otro) {
-        throw new UnsupportedOperationException("TODO");
+        if (this == otro) {
+            return true;
+        }
+
+        if (!(otro instanceof Marcador)) {
+            return false;
+        }
+
+        Marcador marcador = (Marcador) otro;
+        return Objects.equals(identificador, marcador.identificador);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Calcula el código hash del marcador.
+     *
+     * @return int código hash del identificador
+     */
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO");
+        return Objects.hash(identificador);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Devuelve la información del marcador.
+     *
+     * @return String representación textual del marcador
+     */
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return "Marcador{identificador='" + identificador + "', puntos=" + puntos + "}";
     }
 }

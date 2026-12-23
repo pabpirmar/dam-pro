@@ -1,65 +1,170 @@
+
 package ies.puerto.es.reto7;
 
-// TODO: Documenta esta clase con JavaDoc.
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+import java.util.UUID;
+
+/**
+ * Representa un inventario que almacena objetos.
+ *
+ * @author pabpirmar
+ * @version 1.0.0
+ */
 public class Inventario {
 
-    // TODO: Implementar y documentar.
+    private final String identificador;
+    private final List<Objeto> elementos;
+
+    /**
+     * Crea un inventario con identificador aleatorio.
+     */
     public Inventario() {
-        throw new UnsupportedOperationException("TODO");
+        this(UUID.randomUUID().toString());
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Crea un inventario con identificador.
+     *
+     * @param identificador String identificador del inventario
+     */
     public Inventario(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        this(identificador, new Objeto[0]);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Crea un inventario con identificador y elementos iniciales.
+     *
+     * @param identificador String identificador del inventario
+     * @param elementos Objeto[] elementos iniciales del inventario
+     */
     public Inventario(String identificador, Objeto[] elementos) {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = identificador;
+        this.elementos = new ArrayList<>();
+
+        if (elementos != null) {
+            for (Objeto objeto : elementos) {
+                if (objeto != null) {
+                    agregar(objeto);
+                }
+            }
+        }
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Obtiene el identificador del inventario.
+     *
+     * @return String identificador del inventario
+     */
     public String getIdentificador() {
-        throw new UnsupportedOperationException("TODO");
+        return identificador;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Obtiene los elementos del inventario.
+     *
+     * @return Objeto[] copia de los elementos almacenados
+     */
     public Objeto[] getElementos() {
-        throw new UnsupportedOperationException("TODO");
+        return elementos.toArray(new Objeto[0]);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Agrega un objeto si no existe otro con el mismo identificador.
+     *
+     * @param objeto Objeto elemento que se desea agregar
+     * @return boolean true si se ha agregado correctamente
+     */
     public boolean agregar(Objeto objeto) {
-        throw new UnsupportedOperationException("TODO");
+        if (objeto == null || buscar(objeto.getIdentificador()) != null) {
+            return false;
+        }
+
+        elementos.add(objeto);
+        return true;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Busca un objeto por su identificador.
+     *
+     * @param identificador String identificador que se desea buscar
+     * @return Objeto objeto encontrado o null si no existe
+     */
     public Objeto buscar(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null) {
+            return null;
+        }
+
+        for (Objeto objeto : elementos) {
+            if (identificador.equals(objeto.getIdentificador())) {
+                return objeto;
+            }
+        }
+
+        return null;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Elimina un objeto por su identificador.
+     *
+     * @param identificador String identificador del objeto que se elimina
+     * @return boolean true si se ha eliminado correctamente
+     */
     public boolean eliminar(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        Objeto objeto = buscar(identificador);
+
+        if (objeto == null) {
+            return false;
+        }
+
+        elementos.remove(objeto);
+        return true;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Cuenta los objetos almacenados.
+     *
+     * @return int cantidad de objetos del inventario
+     */
     public int contar() {
-        throw new UnsupportedOperationException("TODO");
+        return elementos.size();
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Compara dos inventarios por su identificador.
+     *
+     * @param otro Object objeto con el que comparar
+     * @return boolean true si tienen el mismo identificador
+     */
     public boolean equals(Object otro) {
-        throw new UnsupportedOperationException("TODO");
+        if (this == otro) {
+            return true;
+        }
+
+        if (!(otro instanceof Inventario)) {
+            return false;
+        }
+
+        Inventario inventario = (Inventario) otro;
+        return Objects.equals(identificador, inventario.identificador);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Calcula el código hash del inventario.
+     *
+     * @return int código hash del identificador
+     */
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO");
+        return Objects.hash(identificador);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Devuelve la información del inventario.
+     *
+     * @return String representación textual del inventario
+     */
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return "Inventario{identificador='" + identificador + "', elementos=" + elementos + "}";
     }
 }

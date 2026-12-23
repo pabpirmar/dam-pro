@@ -1,50 +1,108 @@
+
 package ies.puerto.es.reto7;
 
-// TODO: Documenta esta clase con JavaDoc.
+import java.util.Objects;
+import java.util.UUID;
+
+/**
+ * Representa un objeto que puede guardarse en un inventario.
+ *
+ * @author pabpirmar
+ * @version 1.0.0
+ */
 public class Objeto {
 
-    // TODO: Implementar y documentar.
+    private final String identificador;
+    private String nombre;
+
+    /**
+     * Crea un objeto con identificador aleatorio.
+     */
     public Objeto() {
-        throw new UnsupportedOperationException("TODO");
+        this(UUID.randomUUID().toString());
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Crea un objeto con identificador.
+     *
+     * @param identificador String identificador del objeto
+     */
     public Objeto(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        this(identificador, "Objeto");
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Crea un objeto con identificador y nombre.
+     *
+     * @param identificador String identificador del objeto
+     * @param nombre String nombre del objeto
+     */
     public Objeto(String identificador, String nombre) {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = identificador;
+        this.nombre = nombre;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Obtiene el identificador del objeto.
+     *
+     * @return String identificador del objeto
+     */
     public String getIdentificador() {
-        throw new UnsupportedOperationException("TODO");
+        return identificador;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Obtiene el nombre del objeto.
+     *
+     * @return String nombre del objeto
+     */
     public String getNombre() {
-        throw new UnsupportedOperationException("TODO");
+        return nombre;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Modifica el nombre del objeto.
+     *
+     * @param nombre String nuevo nombre del objeto
+     */
     public void setNombre(String nombre) {
-        throw new UnsupportedOperationException("TODO");
+        this.nombre = nombre;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Compara dos objetos por su identificador.
+     *
+     * @param otro Object objeto con el que comparar
+     * @return boolean true si tienen el mismo identificador
+     */
     public boolean equals(Object otro) {
-        throw new UnsupportedOperationException("TODO");
+        if (this == otro) {
+            return true;
+        }
+
+        if (!(otro instanceof Objeto)) {
+            return false;
+        }
+
+        Objeto objeto = (Objeto) otro;
+        return Objects.equals(identificador, objeto.identificador);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Calcula el código hash del objeto.
+     *
+     * @return int código hash del identificador
+     */
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO");
+        return Objects.hash(identificador);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Devuelve la información del objeto.
+     *
+     * @return String representación textual del objeto
+     */
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return "Objeto{identificador='" + identificador + "', nombre='" + nombre + "'}";
     }
 }

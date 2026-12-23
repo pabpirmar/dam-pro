@@ -1,50 +1,113 @@
+
 package ies.puerto.es.reto7;
 
-// TODO: Documenta esta clase con JavaDoc.
+import java.util.Objects;
+import java.util.UUID;
+
+/**
+ * Representa un aventurero que puede recoger objetos.
+ *
+ * @author pabpirmar
+ * @version 1.0.0
+ */
 public class Aventurero {
 
-    // TODO: Implementar y documentar.
+    private final String identificador;
+    private final Inventario inventario;
+
+    /**
+     * Crea un aventurero con identificador e inventario aleatorios.
+     */
     public Aventurero() {
-        throw new UnsupportedOperationException("TODO");
+        this(UUID.randomUUID().toString());
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Crea un aventurero con identificador.
+     *
+     * @param identificador String identificador del aventurero
+     */
     public Aventurero(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        this(identificador, new Inventario());
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Crea un aventurero con identificador e inventario.
+     *
+     * @param identificador String identificador del aventurero
+     * @param inventario Inventario inventario del aventurero
+     */
     public Aventurero(String identificador, Inventario inventario) {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = identificador;
+        this.inventario = inventario;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Obtiene el identificador del aventurero.
+     *
+     * @return String identificador del aventurero
+     */
     public String getIdentificador() {
-        throw new UnsupportedOperationException("TODO");
+        return identificador;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Obtiene el inventario del aventurero.
+     *
+     * @return Inventario inventario del aventurero
+     */
     public Inventario getInventario() {
-        throw new UnsupportedOperationException("TODO");
+        return inventario;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Intenta recoger un objeto y guardarlo en el inventario.
+     *
+     * @param objeto Objeto que se desea recoger
+     * @return boolean true si el objeto se ha añadido correctamente
+     */
     public boolean recoger(Objeto objeto) {
-        throw new UnsupportedOperationException("TODO");
+        if (inventario == null) {
+            return false;
+        }
+
+        return inventario.agregar(objeto);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Compara dos aventureros por su identificador.
+     *
+     * @param otro Object objeto con el que comparar
+     * @return boolean true si tienen el mismo identificador
+     */
     public boolean equals(Object otro) {
-        throw new UnsupportedOperationException("TODO");
+        if (this == otro) {
+            return true;
+        }
+
+        if (!(otro instanceof Aventurero)) {
+            return false;
+        }
+
+        Aventurero aventurero = (Aventurero) otro;
+        return Objects.equals(identificador, aventurero.identificador);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Calcula el código hash del aventurero.
+     *
+     * @return int código hash del identificador
+     */
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO");
+        return Objects.hash(identificador);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Devuelve la información del aventurero.
+     *
+     * @return String representación textual del aventurero
+     */
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return "Aventurero{identificador='" + identificador + "', inventario=" + inventario + "}";
     }
 }

@@ -1,75 +1,199 @@
+
 package ies.puerto.es.desafio10;
 
-// TODO: Documenta esta clase con JavaDoc.
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+import java.util.UUID;
+
+/**
+ * Representa una estación espacial que administra varias naves.
+ *
+ * @author pabpirmar
+ * @version 1.0.0
+ */
 public class EstacionEspacial {
 
-    // TODO: Implementar y documentar.
+    private final String identificador;
+    private final List<Nave> elementos;
+
+    /**
+     * Crea una estación espacial con identificador aleatorio.
+     */
     public EstacionEspacial() {
-        throw new UnsupportedOperationException("TODO");
+        this(UUID.randomUUID().toString());
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Crea una estación espacial vacía.
+     *
+     * @param identificador String identificador de la estación
+     */
     public EstacionEspacial(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = identificador;
+        this.elementos = new ArrayList<>();
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Crea una estación espacial con una colección inicial de naves.
+     *
+     * @param identificador String identificador de la estación
+     * @param elementos Nave[] naves iniciales
+     */
     public EstacionEspacial(String identificador, Nave[] elementos) {
-        throw new UnsupportedOperationException("TODO");
+        this(identificador);
+
+        if (elementos != null) {
+            for (Nave nave : elementos) {
+                agregar(nave);
+            }
+        }
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Obtiene el identificador de la estación.
+     *
+     * @return String identificador de la estación
+     */
     public String getIdentificador() {
-        throw new UnsupportedOperationException("TODO");
+        return identificador;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Obtiene las naves de la estación en un array.
+     *
+     * @return Nave[] copia de las naves almacenadas
+     */
     public Nave[] getElementos() {
-        throw new UnsupportedOperationException("TODO");
+        return elementos.toArray(new Nave[0]);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Agrega una nave si no existe otra con el mismo identificador.
+     *
+     * @param objeto Nave nave que se desea agregar
+     * @return boolean true si se ha agregado correctamente
+     */
     public boolean agregar(Nave objeto) {
-        throw new UnsupportedOperationException("TODO");
+        if (objeto == null || buscar(objeto.getIdentificador()) != null) {
+            return false;
+        }
+
+        elementos.add(objeto);
+        return true;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Busca una nave por su identificador.
+     *
+     * @param identificador String identificador de la nave
+     * @return Nave nave encontrada o null si no existe
+     */
     public Nave buscar(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        for (Nave nave : elementos) {
+            if (Objects.equals(nave.getIdentificador(), identificador)) {
+                return nave;
+            }
+        }
+
+        return null;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Elimina una nave por su identificador.
+     *
+     * @param identificador String identificador de la nave
+     * @return boolean true si se ha eliminado
+     */
     public boolean eliminar(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        Nave nave = buscar(identificador);
+
+        if (nave == null) {
+            return false;
+        }
+
+        elementos.remove(nave);
+        return true;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Cuenta las naves almacenadas.
+     *
+     * @return int número de naves
+     */
     public int contar() {
-        throw new UnsupportedOperationException("TODO");
+        return elementos.size();
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Busca una nave y autoriza su despegue.
+     *
+     * @param identificador String identificador de la nave
+     * @return boolean true si el despegue se ha realizado
+     */
     public boolean autorizarDespegue(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        Nave nave = buscar(identificador);
+
+        if (nave == null) {
+            return false;
+        }
+
+        return nave.despegar();
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Busca una nave y solicita que sea repostada.
+     *
+     * @param identificador String identificador de la nave
+     * @param cantidad int cantidad de combustible que se añade
+     * @return boolean true si se ha repostado correctamente
+     */
     public boolean repostar(String identificador, int cantidad) {
-        throw new UnsupportedOperationException("TODO");
+        Nave nave = buscar(identificador);
+
+        if (nave == null) {
+            return false;
+        }
+
+        return nave.repostar(cantidad);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Compara dos estaciones por su identificador.
+     *
+     * @param otro Object objeto con el que comparar
+     * @return boolean true si tienen el mismo identificador
+     */
+    @Override
     public boolean equals(Object otro) {
-        throw new UnsupportedOperationException("TODO");
+        if (this == otro) {
+            return true;
+        }
+        if (!(otro instanceof EstacionEspacial)) {
+            return false;
+        }
+
+        EstacionEspacial estacionOtra = (EstacionEspacial) otro;
+        return Objects.equals(identificador, estacionOtra.identificador);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Calcula el código hash de la estación.
+     *
+     * @return int código hash
+     */
+    @Override
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO");
+        return Objects.hash(identificador);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Devuelve la información de la estación.
+     *
+     * @return String representación de la estación
+     */
+    @Override
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return "EstacionEspacial{" + "identificador='" + identificador + '\'' + ", elementos=" + elementos + '}';
     }
 }

@@ -1,60 +1,142 @@
+
 package ies.puerto.es.desafio10;
 
-// TODO: Documenta esta clase con JavaDoc.
+import java.util.Objects;
+import java.util.UUID;
+
+/**
+ * Representa un depósito de combustible.
+ *
+ * @author pabpirmar
+ * @version 1.0.0
+ */
 public class Deposito {
 
-    // TODO: Implementar y documentar.
+    private final String identificador;
+    private final int capacidad;
+    private int combustible;
+
+    /**
+     * Crea un depósito con identificador aleatorio,
+     * capacidad 100 y combustible 100.
+     */
     public Deposito() {
-        throw new UnsupportedOperationException("TODO");
+        this(UUID.randomUUID().toString(), 100, 100);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Crea un depósito con valores predeterminados.
+     *
+     * @param identificador String identificador del depósito
+     */
     public Deposito(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        this(identificador, 100, 100);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Crea un depósito con capacidad y combustible iniciales.
+     *
+     * @param identificador String identificador del depósito
+     * @param capacidad int capacidad máxima
+     * @param combustible int combustible inicial
+     */
     public Deposito(String identificador, int capacidad, int combustible) {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = identificador;
+        this.capacidad = Math.max(0, capacidad);
+        this.combustible = Math.max(0, Math.min(combustible, this.capacidad));
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Obtiene el identificador del depósito.
+     *
+     * @return String identificador del depósito
+     */
     public String getIdentificador() {
-        throw new UnsupportedOperationException("TODO");
+        return identificador;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Obtiene la capacidad máxima del depósito.
+     *
+     * @return int capacidad máxima
+     */
     public int getCapacidad() {
-        throw new UnsupportedOperationException("TODO");
+        return capacidad;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Obtiene el combustible disponible.
+     *
+     * @return int cantidad de combustible
+     */
     public int getCombustible() {
-        throw new UnsupportedOperationException("TODO");
+        return combustible;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Consume una cantidad de combustible si hay suficiente.
+     *
+     * @param cantidad int cantidad que se desea consumir
+     * @return boolean true si se ha podido consumir
+     */
     public boolean consumir(int cantidad) {
-        throw new UnsupportedOperationException("TODO");
+        if (cantidad <= 0 || cantidad > combustible) {
+            return false;
+        }
+
+        combustible -= cantidad;
+        return true;
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Recarga el depósito sin superar su capacidad máxima.
+     *
+     * @param cantidad int cantidad de combustible que se añade
+     */
     public void recargar(int cantidad) {
-        throw new UnsupportedOperationException("TODO");
+        if (cantidad <= 0) {
+            return;
+        }
+
+        combustible = Math.min(capacidad, combustible + cantidad);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Compara dos depósitos por su identificador.
+     *
+     * @param otro Object objeto con el que comparar
+     * @return boolean true si tienen el mismo identificador
+     */
+    @Override
     public boolean equals(Object otro) {
-        throw new UnsupportedOperationException("TODO");
+        if (this == otro) {
+            return true;
+        }
+        if (!(otro instanceof Deposito)) {
+            return false;
+        }
+
+        Deposito depositoOtro = (Deposito) otro;
+        return Objects.equals(identificador, depositoOtro.identificador);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Calcula el código hash del depósito.
+     *
+     * @return int código hash
+     */
+    @Override
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO");
+        return Objects.hash(identificador);
     }
 
-    // TODO: Implementar y documentar.
+    /**
+     * Devuelve la información del depósito.
+     *
+     * @return String representación del depósito
+     */
+    @Override
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return "Deposito{" + "identificador='" + identificador + '\'' + ", capacidad=" + capacidad + ", combustible=" + combustible + '}';
     }
 }
